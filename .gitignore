@@ -1,0 +1,9 @@
+# Logs de monitoramento
+logs/
+*.log
+
+# Variaveis de ambiente
+.env
+
+# Arquivos temporarios
+*.tmp
