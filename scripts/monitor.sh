@@ -16,15 +16,30 @@ else
     echo "[ALERTA] Nginx indisponivel"
 fi
 
-echo "===== STATUS HTTP ====="
+echo "===== PAGINA WEB ====="
 
 HTTP=$(curl -s -o /dev/null -w "%{http_code}" --max-time 5 http://localhost)
 
 if [ "$HTTP" = "200" ]; then
-    echo "[OK] Aplicacao disponivel - HTTP $HTTP"
+    echo "[OK] Pagina disponivel - HTTP $HTTP"
 else
-    echo "[ALERTA] Falha na aplicacao - HTTP $HTTP"
+    echo "[ALERTA] Pagina indisponivel - HTTP $HTTP"
 fi
+
+echo "===== STATUS DA API ====="
+
+API=$(curl -s -o /dev/null -w "%{http_code} %{time_total}" --max-time 5 http://localhost/api/health)
+
+API_HTTP=$(echo "$API" | awk '{print $1}')
+API_TEMPO=$(echo "$API" | awk '{print $2}')
+
+if [ "$API_HTTP" = "200" ]; then
+    echo "[OK] API disponivel - HTTP $API_HTTP"
+else
+    echo "[ALERTA] API indisponivel - HTTP $API_HTTP"
+fi
+
+echo "Tempo da requisicao: ${API_TEMPO}s"
 
 echo "===== MEMORIA ====="
 

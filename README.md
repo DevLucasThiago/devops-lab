@@ -77,6 +77,43 @@ chmod +x scripts/monitor.sh
 - [ ] Terraform
 - [ ] Kubernetes
 
+
+## Aula 05 — Python, Flask e Proxy Reverso
+
+### Implementações
+
+- Criação de ambiente virtual Python (venv).
+- Desenvolvimento de uma API REST com Flask.
+- Gerenciamento de dependências com requirements.txt.
+- Configuração do Nginx como proxy reverso.
+- Armazenamento e análise de logs da aplicação.
+- Monitoramento automatizado da disponibilidade e latência da API.
+
+### Endpoints
+
+| Endpoint | Funcionalidade |
+|---|---|
+| /api/ | Informações da aplicação |
+| /api/health | Health Check |
+| /api/status | Status do servidor |
+| /api/error | Simulação de erro HTTP 500 |
+
+### Troubleshooting
+
+Foi simulada a indisponibilidade da aplicação Flask, mantendo o Nginx operacional.
+
+Durante o incidente, a página principal continuou retornando HTTP 200, enquanto a API retornou HTTP 502 Bad Gateway.
+
+A causa foi identificada através dos logs do Nginx e dos testes de conectividade.
+
+O script de monitoramento foi atualizado para detectar automaticamente falhas e identificar a recuperação da API através do Cron.
+
+### Resultados
+
+- Proxy reverso funcional.
+- Detecção automática de indisponibilidade.
+- Monitoramento básico de latência.
+- Recuperação manual com validação automatizada.
 ## Autor
 
 Lucas Thiago
