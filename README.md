@@ -114,6 +114,66 @@ O script de monitoramento foi atualizado para detectar automaticamente falhas e 
 - Detecção automática de indisponibilidade.
 - Monitoramento básico de latência.
 - Recuperação manual com validação automatizada.
+
+## Aula 06 - Docker e Docker Compose
+
+### Implementações
+
+- Instalação do Docker Engine e Docker Compose.
+- Criação de imagem personalizada da API Flask.
+- Configuração de Dockerfile e .dockerignore.
+- Containerização da aplicação.
+- Integração com Nginx como Reverse Proxy.
+- Configuração de rede dedicada com Docker Compose.
+- Limitação de recursos: 128 MB de memória e 0.5 CPU.
+- Health Check automatizado.
+- Política de reinicialização unless-stopped.
+- Rotação dos logs do container.
+
+### Arquitetura
+
+Cliente -> Nginx (80) -> Docker (5000) -> Flask API
+
+### Gerenciamento da aplicação
+
+```bash
+sudo docker compose up -d --build
+sudo docker compose ps
+sudo docker compose logs -f api
+sudo docker compose stop api
+sudo docker compose start api
+```
+
+### Testes de resiliência
+
+| Incidente | Falha simulada | Recuperação |
+|---|---|---|
+| INC-004 | Parada manual do container | Manual |
+| INC-005 | Encerramento inesperado do processo | Automática |
+| INC-006 | Travamento da aplicação | Retomada manual |
+
+### Resultados
+
+- INC-004: indisponibilidade identificada pelo HTTP 502.
+- INC-005: reinicialização automática em 1,25 segundos e confirmação de saúde em 7,98 segundos após o evento de encerramento.
+- INC-006: detecção de timeout e classificação unhealthy após falhas consecutivas, sem reinicialização automática.
+
+### Aprendizados
+
+- Diferença entre imagens e containers.
+- Isolamento de processos e redes.
+- Gerenciamento declarativo de containers.
+- Monitoramento de saúde e disponibilidade.
+- Fault Injection, Self-healing e troubleshooting.
+- Diferença entre Restart Policy e Health Check.
+
+### Limitações atuais
+
+- Servidor Flask de desenvolvimento, não indicado para produção.
+- Health Check não reinicia automaticamente containers unhealthy.
+- Monitoramento local, sem alertas externos ou coleta centralizada.
+
+
 ## Autor
 
 Lucas Thiago
