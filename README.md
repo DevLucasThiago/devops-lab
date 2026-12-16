@@ -174,6 +174,42 @@ sudo docker compose start api
 - Monitoramento local, sem alertas externos ou coleta centralizada.
 
 
+
+## Observabilidade com Elastic e OpenTelemetry
+
+### Implementações
+
+- Coleta de métricas de infraestrutura com OpenTelemetry.
+- Integração com Elastic Cloud.
+- Dashboard personalizado no Kibana.
+- Consultas de métricas utilizando ES|QL.
+- Monitoramento de CPU, memória, disco e System Load.
+- Regras de alertas de infraestrutura.
+- Simulação controlada de incidentes.
+- Criação e vinculação de Runbooks.
+- Documentação de incidentes com Postmortem.
+
+### Runbooks
+
+- [High CPU Utilization](docs/runbooks/high-cpu.md)
+- [High Memory Utilization](docs/runbooks/high-memory.md)
+- [High Disk Utilization](docs/runbooks/high-disk.md)
+
+### Incidentes documentados
+
+| Incidente | Descrição | Status |
+|---|---|---|
+| [INC-007](docs/incidents/INC-007.md) | Saturação de CPU | Resolvido |
+
+### Resultados
+
+- Detecção automática de utilização elevada de CPU.
+- Identificação da causa raiz.
+- Validação da disponibilidade da aplicação.
+- Recuperação automática do estado do alerta.
+- Documentação do ciclo de resposta ao incidente.
+
+
 ## Autor
 
 Lucas Thiago
